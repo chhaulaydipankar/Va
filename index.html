@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffebf3;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 85%;
+            width: 350px;
+            position: relative;
+        }
+        img { width: 160px; margin-bottom: 20px; border-radius: 10px; }
+        h1 { font-size: 1.4rem; color: #333; margin-bottom: 30px; line-height: 1.5; }
+        .btn-group { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            position: relative; 
+            height: 60px;
+            align-items: center;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        #yesBtn { background-color: #ff4d8d; color: white; width: 100px; z-index: 5; }
+        #noBtn { 
+            background-color: #f0f0f0; 
+            color: #555; 
+            position: absolute; 
+            white-space: nowrap;
+            z-index: 10;
+        }
+        #hintText { font-size: 0.8rem; color: #888; margin-top: 25px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYxcDdkZzZpZ3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4Z3R4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBpHFInV3W1F5kZ/giphy.gif" alt="Bunnies" id="mainImg">
+    
+    <h1 id="questionText">দীপঙ্কর কি তোমার ভ্যালেন্টাইন হতে পারে? ❤️</h1>
+    
+    <div class="btn-group">
+        <button id="yesBtn" onclick="celebrate()">হ্যাঁ</button>
+        <button id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">না</button>
+    </div>
+    
+    <p id="hintText">Even 'No' is whispering 'Yes'... 🤫</p>
+</div>
+
+<script>
+    const noBtn = document.getElementById('noBtn');
+    const phrases = ["না", "হোহো", "...?", "🥺", "সত্যি না?", "হ্যাঁ বলো!"];
+    let phraseIndex = 0;
+
+    function moveNo() {
+        // স্ক্রিনের সীমানার মধ্যে বাটনটিকে সরানো
+        const padding = 50;
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - padding);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - padding);
+        
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+        noBtn.style.position = 'fixed';
+
+        // টেক্সট পরিবর্তন
+        noBtn.innerText = phrases[phraseIndex];
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+    }
+
+    function celebrate() {
+        const container = document.getElementById('mainContainer');
+        container.innerHTML = `
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXN6bjF5dzZ6ZzZ6ZzZ6ZzZ6ZzZ6ZzZ6ZzZ6ZzZ6ZzZ6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/H54feNXf6Y4n6/giphy.gif" style="width:100%">
+            <h1 style="color: #ff4d8d;">YAY! 🎉💖</h1>
+            <p style="font-size: 1.2rem;">আমি জানতাম তুমি 'হ্যাঁ' বলবে! 😘</p>
+        `;
+        document.body.style.backgroundColor = "#ffcdd2";
+    }
+</script>
+
+</body>
+</html>
